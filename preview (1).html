@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Love World 💗</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Comic Sans MS',cursive;
+background:#fff0f5;
+color:#b65d86;
+text-align:center;
+overflow-x:hidden;
+}
+
+header{padding:35px 15px 15px}
+
+h1{
+font-size:34px;
+color:#ed79a9;
+text-shadow:2px 3px white;
+}
+
+.subtitle{margin:12px}
+
+.main{
+max-width:430px;
+margin:15px auto;
+padding:20px;
+}
+
+.character{
+font-size:105px;
+animation:bounce 2s infinite;
+cursor:pointer;
+}
+
+.card{
+background:white;
+padding:25px 20px;
+border-radius:30px;
+box-shadow:0 8px 25px #e9bad0;
+margin:20px 0;
+border:3px solid #ffe0ec;
+}
+
+h2{margin-bottom:12px}
+
+p{line-height:1.8}
+
+button{
+border:0;
+background:#ff8db9;
+color:white;
+padding:13px 22px;
+border-radius:25px;
+font-family:inherit;
+font-size:15px;
+cursor:pointer;
+margin:7px;
+transition:.3s;
+}
+
+button:hover{transform:scale(1.1)}
+
+.secondary{background:#c5a6d9}
+
+#message{
+margin:20px 0;
+min-height:50px;
+font-size:17px;
+}
+
+.gifts{
+display:flex;
+justify-content:center;
+gap:22px;
+margin:20px;
+}
+
+.gift{
+font-size:48px;
+cursor:pointer;
+transition:.3s;
+}
+
+.gift:hover{transform:rotate(15deg) scale(1.2)}
+
+#answer{
+margin-top:20px;
+font-size:20px;
+}
+
+.floating{
+position:fixed;
+bottom:-30px;
+pointer-events:none;
+animation:float 5s linear forwards;
+}
+
+@keyframes bounce{
+50%{transform:translateY(-12px)}
+}
+
+@keyframes float{
+to{
+transform:translateY(-110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+footer{
+padding:30px;
+font-size:13px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Hi, My Favorite Person! 🎀</h1>
+<p class="subtitle">I made a little something for you ♡</p>
+</header>
+
+<div class="main">
+
+<div class="character" onclick="hello()">🐰</div>
+
+<div class="card">
+
+<h2>Hellooo, biyyuu! 🍓</h2>
+
+<p>
+Do you know something?
+<br>
+You make my ordinary days better.
+</p>
+
+<div id="message">
+Tap the bunny or button for a surprise!
+</div>
+
+<button onclick="surprise()">Click me! 💗</button>
+
+</div>
+
+<div class="card">
+
+<h2>hadiah imyuttttt 🎁</h2>
+<p>pilih salah satu.......!</p>
+
+<div class="gifts">
+<div class="gift" onclick="gift(1)">🎁</div>
+<div class="gift" onclick="gift(2)">💐</div>
+<div class="gift" onclick="gift(3)">🧸</div>
+</div>
+
+<div id="giftMessage"></div>
+
+</div>
+
+<div class="card">
+
+<h2>Satu pertanyaan kecil... 🥺</h2>
+
+<p>Ketika kita lulus nanti, apakah kita masih bisa komunikasi kaya sekarang? apakah kita bisa
+    mewujudkan smeua wishlist kita saat masih di asrama? klik iya atau ngga?
+kalo ngga kita musuhan aja </p>
+
+<div>
+<button onclick="yes()">YES! 💗</button>
+<button class="secondary" onclick="no()">NO 🙄</button>
+</div>
+
+<div id="answer"></div>
+
+</div>
+
+<div class="card">
+<h2>That's all! 🌷</h2>
+<p>
+Just a little reminder:
+<br>
+I'm really happy you're here.
+<br>
+Jangan lupa untuk selalu tersenyum!
+</p>
+<p style="font-size:35px;margin-top:15px">🐻🍓🌸</p>
+</div>
+
+<button onclick="music()">🎵 Play / Pause Music</button>
+
+</div>
+
+<footer>
+Dibuat dengan penuh kasih ♡
+<br>Have a sweet day biyuuu!
+</footer>
+
+<audio id="song" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<script>
+
+const messages=[
+"You're my favorite notification! 💌",
+"Life is a little sweeter with you 🍓",
+"Sending you 1000 virtual hugs! 🧸",
+"You're cute. That's the message. 🤏",
+"Thank you for being my person! 💗"
+];
+
+function hello(){
+document.getElementById("message").innerText=
+"HEHE! The bunny likes you! 🐰💕";
+}
+
+function surprise(){
+let i=Math.floor(Math.random()*messages.length);
+document.getElementById("message").innerText=messages[i];
+hearts();
+}
+
+function gift(n){
+let text=[
+"Surprise! One big virtual hug! 🧸",
+"A special bouquet just for you! 💐",
+"You are my teddy bear! 🐻"
+];
+document.getElementById("giftMessage").innerText=text[n-1];
+}
+
+function yes(){
+document.getElementById("answer").innerHTML=
+"YAYYYYY! I LIKE HAVING YOU TOO! 💗🐰";
+hearts();
+}
+
+function no(){
+document.getElementById("answer").innerText=
+"HEHE, aku tetap senang ada kamu! 🥺🌷";
+}
+
+function hearts(){
+for(let i=0;i<20;i++){
+let el=document.createElement("div");
+el.className="floating";
+el.innerText=["💗","🌸","🍓","💕","✨"][Math.floor(Math.random()*5)];
+el.style.left=Math.random()*100+"vw";
+el.style.fontSize="25px";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),5000);
+}
+}
+
+function music(){
+let s=document.getElementById("song");
+if(s.paused)s.play();
+else s.pause();
+}
+
+setInterval(()=>{
+let el=document.createElement("div");
+el.className="floating";
+el.innerText="🌸";
+el.style.left=Math.random()*100+"vw";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),5000);
+},1500);
+
+</script>
+
+</body>
+</html>
